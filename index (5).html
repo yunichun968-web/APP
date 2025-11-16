@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentorship and Training Platform</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="auth-container" id="auth-view">
+        <div class="auth-box">
+            <h2 id="auth-title">Log In</h2>
+
+            <div class="toggle-buttons">
+                <button class="toggle-btn active" id="show-login">Log In</button>
+                <button class="toggle-btn" id="show-signup">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form active-form">
+                <div class="input-group"><label for="login-email">Email:</label><input type="email" id="login-email" required value=""></div>
+                <div class="input-group"><label for="login-password">Password:</label><input type="password" id="login-password" required value=""></div>
+                <div class="input-group">
+                    <label for="login-user-type">Account Type:</label>
+                    <select id="login-user-type" required><option value="student">Student</option><option value="expert">Expert</option></select>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+            </form>
+
+            <form id="signup-form" class="auth-form hidden-form">
+                <div class="input-group"><label for="signup-name">Full Name:</label><input type="text" id="signup-name" required></div>
+                <div class="input-group"><label for="signup-email">Email:</label><input type="email" id="signup-email" required></div>
+                <div class="input-group"><label for="signup-password">Password:</label><input type="password" id="signup-password" required></div>
+                <div class="input-group">
+                    <label for="user-type">Account Type:</label>
+                    <select id="user-type" required><option value="">Select Type</option><option value="student">Student</option><option value="expert">Expert</option></select>
+                </div>
+                <div class="input-group" id="student-field" style="display: none;"><label for="signup-major">Academic Classification (Student):</label><input type="text" id="signup-major"></div>
+                 <div class="input-group" id="expert-field" style="display: none;"><label for="signup-specialty">Academic Classification/Specialty (Expert):</label><input type="text" id="signup-specialty"></div>
+                <button type="submit" class="submit-btn">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="user-interfaces-container" style="display: none;">
+        
+        <div id="student-interface" class="user-interface hidden">
+            <nav class="navbar">
+                <div class="logo">Mentorship Platform</div>
+                <ul class="nav-links">
+                    <li><a href="#" id="student-sessions-link" class="active" onclick="showStudentSection('student-sessions-section')"><i class="fas fa-chalkboard-teacher"></i> Available Sessions</a></li>
+                    <li><a href="#" id="student-calendar-link" onclick="showStudentSection('student-calendar-section')"><i class="fas fa-calendar-alt"></i> My Calendar</a></li>
+                    <li><a href="#" id="student-profile-link" onclick="showStudentSection('student-profile-section')"><i class="fas fa-user-circle"></i> Profile</a></li>
+                    <li><a href="#" id="student-notifications-link" onclick="showStudentSection('student-notifications-section')"><i class="fas fa-bell"></i> Notifications <span class="badge" id="student-notification-badge">0</span></a></li>
+                </ul>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </nav>
+
+            <main class="content-container">
+                
+                <section id="student-sessions-section" class="active-section">
+                    <h2>📚 Available Sessions for Booking</h2>
+                    <p>Book or cancel sessions. Rate the session after booking to provide feedback.</p>
+
+                    <div class="filter-container mt-10">
+                        <label for="topic-filter">Filter by Topic:</label>
+                        <select id="topic-filter" onchange="filterSessions()">
+                            <option value="all">All Topics</option>
+                            <option value="Programming">Programming</option>
+                            <option value="Design">Design</option>
+                            <option value="Career Mentorship">Career Mentorship</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Business Management">Business Management</option>
+                        </select>
+                    </div>
+
+                    <div id="available-sessions-list" class="session-list">
+                        </div>
+                     <p id="no-available-sessions" class="mt-20" style="display: none;">There are currently no available sessions. Please check back later.</p>
+                </section>
+                
+                <section id="student-calendar-section" class="hidden-section">
+                    <h2>📅 My Calendar (Booked Sessions)</h2>
+                    <p>Your booked and scheduled sessions.</p>
+                    <div id="booked-sessions-list" class="session-list calendar-view-list">
+                         </div>
+                    <p id="no-booked-sessions" style="display: block;">You currently have no booked sessions.</p>
+                </section>
+                
+                <section id="student-profile-section" class="hidden-section">
+                    <h2>👤 Profile (Student)</h2>
+                    <p>View and edit your academic data.</p>
+                    <form id="student-profile-form" class="profile-form">
+                        <div class="input-group">
+                            <label for="student-profile-name">Name:</label>
+                            <input type="text" id="student-profile-name" disabled>
+                        </div>
+                         <div class="input-group">
+                            <label for="student-profile-email">Email (Account):</label>
+                            <input type="email" id="student-profile-email" disabled>
+                        </div>
+                        <div class="input-group">
+                            <label for="student-profile-major">Academic Classification/Field:</label>
+                            <input type="text" id="student-profile-major" required>
+                        </div>
+                        <button type="submit" class="submit-btn update-btn"><i class="fas fa-save"></i> Save Changes</button>
+                    </form>
+                </section>
+                
+                <section id="student-notifications-section" class="hidden-section">
+                    <h2>🔔 Notifications (Upcoming Sessions)</h2>
+                    <div id="upcoming-sessions-alerts" class="alert-list">
+                    </div>
+                    <p id="no-alerts-message">Note: No scheduled sessions currently.</p>
+                </section>
+            </main>
+        </div>
+
+        <div id="expert-interface" class="user-interface hidden">
+            <nav class="navbar expert-navbar">
+                <div class="logo">Expert Dashboard</div>
+                <ul class="nav-links">
+                    <li><a href="#" id="expert-sessions-link" class="active" onclick="showExpertSection('expert-sessions-section')"><i class="fas fa-cogs"></i> Manage Sessions</a></li>
+                    <li><a href="#" id="expert-calendar-link" onclick="showExpertSection('expert-calendar-section')"><i class="fas fa-calendar-check"></i> Calendar</a></li>
+                    <li><a href="#" id="expert-profile-link" onclick="showExpertSection('expert-profile-section')"><i class="fas fa-user-tie"></i> Profile</a></li>
+                    <li><a href="#" id="expert-notifications-link" onclick="showExpertSection('expert-notifications-section')"><i class="fas fa-envelope"></i> Communication <span class="badge" id="expert-notification-badge">0</span></a></li>
+                </ul>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </nav>
+
+            <main class="content-container">
+                
+                <section id="expert-sessions-section" class="active-section">
+                    
+                    <div class="new-session-form-container" id="create-container">
+                        <h2>📝 Create New Session</h2>
+                        <form id="create-session-form">
+                            <div class="input-group">
+                                <label for="session-title">Session Title:</label>
+                                <input type="text" id="session-title" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="session-topic">Session Topic (for filtering):</label>
+                                <select id="session-topic" required>
+                                    <option value="Programming">Programming</option>
+                                    <option value="Design">Design</option>
+                                    <option value="Career Mentorship" selected>Career Mentorship</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Business Management">Business Management</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="session-date">Date and Time:</label>
+                                <input type="datetime-local" id="session-date" required>
+                            </div>
+                             <div class="input-group">
+                                <label for="session-duration">Duration (in minutes):</label>
+                                <input type="number" id="session-duration" min="30" value="60" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="session-capacity">Capacity (Max seats):</label>
+                                <input type="number" id="session-capacity" min="1" value="10" required>
+                            </div>
+                             <div class="input-group">
+                                <label for="session-description">Description:</label>
+                                <textarea id="session-description" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="add-session-btn"><i class="fas fa-plus-circle"></i> Create Session</button>
+                        </form>
+                    </div>
+
+                    <div class="new-session-form-container hidden" id="edit-container">
+                        <h2>✏️ Edit Session: <span id="edit-session-title-display"></span></h2>
+                        <form id="edit-session-form">
+                            <input type="hidden" id="edit-session-id">
+                            <div class="input-group">
+                                <label for="edit-session-title">Session Title:</label>
+                                <input type="text" id="edit-session-title" required>
+                            </div>
+                             <div class="input-group">
+                                <label for="edit-session-topic">Session Topic (for filtering):</label>
+                                <select id="edit-session-topic" required>
+                                    <option value="Programming">Programming</option>
+                                    <option value="Design">Design</option>
+                                    <option value="Career Mentorship">Career Mentorship</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Business Management">Business Management</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="edit-session-date">Date and Time:</label>
+                                <input type="datetime-local" id="edit-session-date" required>
+                            </div>
+                             <div class="input-group">
+                                <label for="edit-session-duration">Duration (in minutes):</label>
+                                <input type="number" id="edit-session-duration" min="30" required>
+                            </div>
+                             <div class="input-group">
+                                <label for="edit-session-capacity">Capacity (Max seats):</label>
+                                <input type="number" id="edit-session-capacity" min="1" required>
+                            </div>
+                             <div class="input-group">
+                                <label for="edit-session-description">Description:</label>
+                                <textarea id="edit-session-description" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="add-session-btn update-btn"><i class="fas fa-save"></i> Save Changes</button>
+                            <button type="button" class="cancel-btn" onclick="cancelEdit()"><i class="fas fa-times-circle"></i> Cancel</button>
+                        </form>
+                    </div>
+
+
+                    <h3 class="mt-40">My Scheduled Sessions:</h3>
+                    <p class="mt-10">Sessions created here will immediately appear in the student's available sessions list. (Management view)</p>
+                    
+                    <div id="expert-session-list" class="session-management-list">
+                         </div>
+                    
+                </section>
+                
+                 <section id="expert-calendar-section" class="hidden-section">
+                    <h2>📅 Calendar (Scheduled Sessions)</h2>
+                    <p>View your upcoming scheduled sessions and availability. (Calendar view)</p>
+                    <div id="expert-calendar-list" class="session-list calendar-view-list">
+                         </div>
+                    <p id="no-expert-sessions" style="display: block;">You have not created any sessions yet.</p>
+                </section>
+                
+                <section id="expert-profile-section" class="hidden-section">
+                    <h2>💼 Profile (Expert)</h2>
+                    <p>Update your specialties, view overall rating, and review past session history.</p>
+                    <form id="expert-profile-form" class="profile-form">
+                        <div class="input-group">
+                            <label for="expert-profile-name">Name:</label>
+                            <input type="text" id="expert-profile-name" disabled>
+                        </div>
+                         <div class="input-group">
+                            <label for="expert-profile-email">Email (Account):</label>
+                            <input type="email" id="expert-profile-email" disabled>
+                        </div>
+                        <div class="input-group">
+                            <label for="expert-profile-specialty">Academic Classification/Specialty:</label>
+                            <input type="text" id="expert-profile-specialty" required>
+                        </div>
+                        <button type="submit" class="submit-btn update-btn"><i class="fas fa-save"></i> Save Changes</button>
+                    </form>
+                    <h3 class="mt-40">📊 Expert Statistics:</h3>
+                    <p>Average Rating: <strong id="expert-avg-rating-display">N/A</strong> from <strong id="expert-total-sessions">0</strong> rated sessions.</p>
+                </section>
+                
+                <section id="expert-notifications-section" class="hidden-section">
+                    <h2>💬 Communication & Alerts (Expert)</h2>
+                    <p>Alerts related to **your sessions** (new bookings, cancellations).</p>
+                    <div id="expert-alerts-list" class="alert-list">
+                        </div>
+                    <p id="expert-no-alerts-message" style="display: block;">No new booking or cancellation alerts.</p>
+                </section>
+                
+            </main>
+        </div>
+
+    </div> 
+    
+    <script>
+        let expertSessionCounter = 102; 
+        
+        // --- Data Store (Database Simulation) ---
+        const sessionsData = {};
+        
+        const usersData = {
+            'student@example.com': { name: 'Student X', type: 'student', password: '123', major: 'Software Engineering', bookedSessions: [] }, 
+            'expert@example.com': { name: 'Expert A', type: 'expert', password: '123', specialty: 'Career Guidance and Recruitment' },
+            'student2@example.com': { name: 'Student Y', type: 'student', password: '123', major: 'Business Administration', bookedSessions: [] }
+        }; 
+        
+        let currentUserData = null; 
+        let currentExpertName = ''; 
+        let currentExpertEmail = ''; 
+
+        let expertAlerts = [];
+        
+
+        // --- DOM Elements ---
+        const loginForm = document.getElementById('login-form');
+        const studentInterface = document.getElementById('student-interface');
+        const expertInterface = document.getElementById('expert-interface');
+        const authView = document.getElementById('auth-view');
+        const uiContainer = document.getElementById('user-interfaces-container');
+        const loginUserType = document.getElementById('login-user-type');
+        
+        // Student Alerts
+        const alertsContainer = document.getElementById('upcoming-sessions-alerts');
+        const noAlertsMessage = document.getElementById('no-alerts-message');
+        const studentNotifBadge = document.getElementById('student-notification-badge');
+
+        // Student Calendar
+        const bookedSessionsList = document.getElementById('booked-sessions-list');
+        const noBookedSessionsMsg = document.getElementById('no-booked-sessions');
+        const noAvailableSessionsMsg = document.getElementById('no-available-sessions');
+
+        // Expert Alerts
+        const expertAlertsContainer = document.getElementById('expert-alerts-list');
+        const expertNoAlertsMessage = document.getElementById('expert-no-alerts-message');
+        const expertNotifBadge = document.getElementById('expert-notification-badge');
+        
+        const showLoginButton = document.getElementById('show-login');
+        const showSignupButton = document.getElementById('show-signup');
+        const signupForm = document.getElementById('signup-form');
+        
+        const createContainer = document.getElementById('create-container');
+        const editContainer = document.getElementById('edit-container');
+
+        // --- Helper Functions ---
+
+        function formatSessionDate(dateISO) {
+             return new Date(dateISO).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+        }
+        
+        function handleLogin(e) {
+            e.preventDefault();
+            const userEmail = document.getElementById('login-email').value;
+            const userPassword = document.getElementById('login-password').value; 
+            const userType = loginUserType.value;
+            
+            if (!usersData[userEmail] || usersData[userEmail].type !== userType || usersData[userEmail].password !== userPassword) {
+                 alert('Login Failed: Invalid email, password, or account type.');
+                 return;
+            }
+            
+            currentUserData = usersData[userEmail];
+            currentUserData.email = userEmail;
+            
+            if (userType === 'expert') {
+                 currentExpertEmail = userEmail;
+                 currentExpertName = currentUserData.name;
+                 expertInterface.setAttribute('data-current-expert', currentExpertName);
+            }
+
+            authView.style.display = 'none';
+            uiContainer.style.display = 'block';
+            document.querySelectorAll('.user-interface').forEach(ui => ui.classList.add('hidden'));
+
+            if (userType === 'student') {
+                studentInterface.classList.remove('hidden');
+                // عرض الجلسات المتاحة عند دخول الطالب
+                showStudentSection('student-sessions-section'); 
+                
+            } else if (userType === 'expert') {
+                expertInterface.classList.remove('hidden');
+                // عرض إدارة الجلسات عند دخول الخبير
+                showExpertSection('expert-sessions-section'); 
+            }
+            
+            // General UI updates - يتم استدعاء دوال التحديث هنا
+            updateExpertRatingDisplay();
+            updateExpertAlertsDisplay();
+            loadProfileData(); 
+            updateStudentAlertsDisplay();
+            alert(`Welcome, ${currentUserData.name}!`);
+        }
+        loginForm.addEventListener('submit', handleLogin);
+        
+        function logout() {
+            currentUserData = null; 
+            currentExpertName = '';
+            currentExpertEmail = '';
+            uiContainer.style.display = 'none';
+            authView.style.display = 'flex';
+            document.getElementById('login-email').value = ''; 
+            document.getElementById('login-password').value = ''; 
+            document.getElementById('login-form').reset();
+            alert('Logout successful.');
+        }
+
+
+        // --- Profile Management Logic ---
+
+        function loadProfileData() {
+            if (!currentUserData) return;
+
+            if (currentUserData.type === 'student') {
+                document.getElementById('student-profile-name').value = currentUserData.name || '';
+                document.getElementById('student-profile-email').value = currentUserData.email || '';
+                document.getElementById('student-profile-major').value = currentUserData.major || '';
+            } else if (currentUserData.type === 'expert') {
+                document.getElementById('expert-profile-name').value = currentUserData.name || '';
+                document.getElementById('expert-profile-email').value = currentUserData.email || '';
+                document.getElementById('expert-profile-specialty').value = currentUserData.specialty || '';
+                
+                // Update expert rating display in profile
+                 const { average, count } = calculateExpertOverallRating();
+                 document.getElementById('expert-avg-rating-display').textContent = `${average}/10`;
+                 document.getElementById('expert-total-sessions').textContent = count;
+            }
+        }
+        
+        document.getElementById('student-profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newMajor = document.getElementById('student-profile-major').value;
+            currentUserData.major = newMajor;
+            usersData[currentUserData.email].major = newMajor; 
+            alert('Academic classification saved successfully!');
+        });
+        
+        document.getElementById('expert-profile-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newSpecialty = document.getElementById('expert-profile-specialty').value;
+            currentUserData.specialty = newSpecialty;
+            usersData[currentUserData.email].specialty = newSpecialty; 
+            alert('Specialty saved successfully!');
+        });
+
+        // --- Interface and Navigation Functions ---
+
+        function showStudentSection(sectionId) {
+             // **الخطوة الأساسية للتصحيح:** إخفاء جميع الأقسام دائمًا قبل إظهار القسم المطلوب
+             document.querySelectorAll('#student-interface .content-container section').forEach(sec => sec.classList.add('hidden-section'));
+             
+             // إظهار القسم المطلوب
+             const targetSection = document.getElementById(sectionId);
+             if (targetSection) targetSection.classList.remove('hidden-section');
+             
+             // تحديث الروابط النشطة
+             document.querySelectorAll('#student-interface .nav-links a').forEach(link => link.classList.remove('active'));
+             const correspondingLinkId = sectionId.replace('-section', '-link');
+             const activeLink = document.getElementById(correspondingLinkId);
+             if (activeLink) activeLink.classList.add('active');
+
+             if (sectionId === 'student-sessions-section') {
+                 // **الجلسات:** عرض الجلسات المتاحة للحجز والتصفية
+                 renderStudentSessionsList(); 
+                 filterSessions();
+             } else if (sectionId === 'student-calendar-section') {
+                 // **التقويم:** عرض الجلسات المحجوزة
+                 updateStudentCalendar(); 
+             } else if (sectionId === 'student-profile-section') {
+                 // **الملف الشخصي:** تحميل بيانات الملف الشخصي فقط
+                 loadProfileData(); 
+                 // *لا يوجد استدعاء لدوال الجلسات هنا*
+             } else if (sectionId === 'student-notifications-section') {
+                 // **التنبيهات:** تحديث عرض التنبيهات فقط
+                 updateStudentAlertsDisplay();
+                 // *لا يوجد استدعاء لدوال الجلسات هنا*
+             }
+        }
+
+        function showExpertSection(sectionId) {
+             // **الخطوة الأساسية للتصحيح:** إخفاء جميع الأقسام دائمًا قبل إظهار القسم المطلوب
+             document.querySelectorAll('#expert-interface .content-container section').forEach(sec => sec.classList.add('hidden-section'));
+             
+             // إظهار القسم المطلوب
+             const targetSection = document.getElementById(sectionId);
+             if (targetSection) targetSection.classList.remove('hidden-section');
+
+             // تحديث الروابط النشطة
+             document.querySelectorAll('#expert-interface .nav-links a').forEach(link => link.classList.remove('active'));
+             const correspondingLinkId = sectionId.replace('-section', '-link');
+             const activeLink = document.getElementById(correspondingLinkId);
+             if (activeLink) activeLink.classList.add('active');
+             
+             if (sectionId === 'expert-sessions-section') {
+                 // **إدارة الجلسات:** عرض قائمة الإدارة (Create/Edit/Delete)
+                 renderExpertSessionsList(); 
+             } else if (sectionId === 'expert-calendar-section') {
+                 // **التقويم:** عرض قائمة الجلسات بصيغة القراءة فقط (Calendar View)
+                 renderExpertCalendarList(); 
+             } else if (sectionId === 'expert-profile-section') {
+                 // **الملف الشخصي:** تحميل بيانات الملف الشخصي والإحصائيات
+                 loadProfileData(); 
+                 // *لا يوجد استدعاء لدوال الجلسات هنا*
+             } else if (sectionId === 'expert-notifications-section') {
+                 // **التنبيهات/التواصل:** تحديث عرض التنبيهات فقط
+                 updateExpertAlertsDisplay();
+                 // *لا يوجد استدعاء لدوال الجلسات هنا*
+             }
+        }
+
+        // --- Student: View, Booking/Cancellation, and Rating Logic ---
+
+        function renderStudentSessionsList() {
+            const list = document.getElementById('available-sessions-list');
+            list.innerHTML = ''; 
+            const availableSessions = Object.values(sessionsData);
+            
+             if (availableSessions.length === 0) {
+                 noAvailableSessionsMsg.style.display = 'block';
+                 return;
+            } else {
+                 noAvailableSessionsMsg.style.display = 'none';
+            }
+
+
+            availableSessions.forEach(session => {
+                const isBooked = currentUserData && currentUserData.bookedSessions.includes(session.id);
+                const isRated = session.ratings.length > 0; 
+                addStudentSessionCard(session.id, session.title, session.date, session.expert, session.topic, isBooked, isRated);
+            });
+            filterSessions();
+        }
+        
+        function addStudentSessionCard(id, title, date, expertName, topic, isBooked = false, isRated = false) {
+            const dateFormatted = formatSessionDate(date);
+            const bookingStatus = isBooked ? 'true' : 'false';
+            const buttonClass = isBooked ? 'toggle-book-btn booked' : 'toggle-book-btn';
+            const buttonText = isBooked ? 'Cancel Booking' : 'Book Session';
+            const ratingHiddenClass = (isBooked && !isRated) ? '' : 'hidden'; 
+            const ratingStatus = isRated ? 'display: block;' : 'display: none;';
+            const rateBtnText = isRated ? 'Rated' : 'Submit Rating';
+            const rateBtnDisabled = isRated ? 'disabled' : '';
+
+            const newStudentCard = `
+                <div class="session-card" data-session-id="${id}" data-booked="${bookingStatus}" data-rated="${isRated}" data-expert="${expertName}" data-topic="${topic}">
+                    <h3>${title}</h3>
+                    <p><strong>Expert:</strong> ${expertName} | <strong>Date:</strong> ${dateFormatted}</p>
+                    <button class="${buttonClass}" onclick="toggleStudentBooking('${id}', '${title}', '${dateFormatted}', '${expertName}', this)">${buttonText}</button>
+                    <button class="details-btn">View Details</button>
+                    
+                    <div class="rating-form-container ${ratingHiddenClass}" id="rating-form-${id}">
+                        <hr>
+                        <label for="rating-${id}">Rate this session (1-10):</label>
+                        <input type="number" id="rating-${id}" min="1" max="10" value="5" ${rateBtnDisabled}>
+                        <button class="rate-btn" onclick="submitRating('${id}', document.getElementById('rating-${id}').value, '${expertName}')" ${rateBtnDisabled}>${rateBtnText}</button>
+                        <p class="rating-status" id="status-${id}" style="${ratingStatus}">Thank you! Your rating has been recorded.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('available-sessions-list').insertAdjacentHTML('beforeend', newStudentCard);
+        }
+        
+        function updateStudentCalendar() {
+             bookedSessionsList.innerHTML = ''; 
+             
+             const bookedSessions = Object.values(sessionsData).filter(session => 
+                 currentUserData && currentUserData.bookedSessions.includes(session.id)
+             );
+             
+             if (bookedSessions.length === 0) {
+                 noBookedSessionsMsg.style.display = 'block';
+             } else {
+                 noBookedSessionsMsg.style.display = 'none';
+                 
+                 bookedSessions.forEach(session => {
+                     const dateFormatted = formatSessionDate(session.date);
+                     const card = `
+                        <div class="session-card calendar-card" data-session-id="${session.id}">
+                            <h3><i class="fas fa-calendar-check"></i> ${session.title}</h3>
+                            <p><i class="fas fa-user-tie"></i> <strong>Expert:</strong> ${session.expert}</p>
+                            <p><i class="fas fa-clock"></i> <strong>Time:</strong> ${dateFormatted}</p>
+                            <p><i class="fas fa-stopwatch"></i> <strong>Duration:</strong> ${session.duration} minutes</p>
+                        </div>
+                     `;
+                     bookedSessionsList.insertAdjacentHTML('beforeend', card);
+                 });
+             }
+        }
+
+
+        function toggleStudentBooking(sessionId, title, date, expertName, buttonElement) {
+            if (!currentUserData) return alert('Please log in first.');
+
+            const cardInAvailable = document.querySelector(`#available-sessions-list [data-session-id="${sessionId}"]`);
+            if (!cardInAvailable) return;
+
+            const isBooked = cardInAvailable.getAttribute('data-booked') === 'true';
+            const ratingForm = document.getElementById(`rating-form-${sessionId}`);
+            const data = sessionsData[sessionId];
+            
+            const studentEmail = currentUserData.email;
+            const studentName = currentUserData.name; 
+
+            if (isBooked) {
+                // Cancellation
+                cardInAvailable.setAttribute('data-booked', 'false');
+                buttonElement.classList.remove('booked');
+                buttonElement.textContent = 'Book Session';
+                ratingForm.classList.add('hidden');
+                
+                currentUserData.bookedSessions = currentUserData.bookedSessions.filter(id => id !== sessionId);
+                usersData[studentEmail].bookedSessions = currentUserData.bookedSessions;
+                
+                if (data) {
+                    data.bookedSeats--;
+                    data.bookedBy = data.bookedBy.filter(email => email !== studentEmail);
+                }
+                
+                updateStudentCalendar(); 
+                updateStudentAlerts(sessionId, title, date, 'remove');
+                updateExpertAlerts(sessionId, title, date, 'cancel', studentName, expertName, data.expertEmail);
+                
+                alert(`Booking for "${title}" has been cancelled.`);
+            } else {
+                // Booking
+                if (data && data.bookedSeats >= data.capacity) {
+                    alert('Booking failed: Session is fully booked.');
+                    return;
+                }
+                cardInAvailable.setAttribute('data-booked', 'true');
+                buttonElement.classList.add('booked');
+                buttonElement.textContent = 'Cancel Booking';
+                
+                if (data && data.ratings.length === 0) { 
+                    ratingForm.classList.remove('hidden');
+                }
+                
+                if (!currentUserData.bookedSessions.includes(sessionId)) {
+                    currentUserData.bookedSessions.push(sessionId);
+                    usersData[studentEmail].bookedSessions = currentUserData.bookedSessions;
+                }
+                
+                if (data) {
+                    data.bookedSeats++;
+                    if (!data.bookedBy.includes(studentEmail)) data.bookedBy.push(studentEmail);
+                }
+                
+                updateStudentCalendar(); 
+                updateStudentAlerts(sessionId, title, date, 'add');
+                updateExpertAlerts(sessionId, title, date, 'book', studentName, expertName, data.expertEmail);
+                
+                alert(`Booking for "${title}" confirmed!`);
+            }
+            updateExpertBookedSeats(sessionId);
+        }
+        
+        function filterSessions() {
+            const filterValue = document.getElementById('topic-filter').value;
+            const sessionCards = document.querySelectorAll('#available-sessions-list .session-card');
+            
+            let visibleCount = 0;
+
+            sessionCards.forEach(card => {
+                const sessionTopic = card.getAttribute('data-topic');
+                if (filterValue === 'all' || sessionTopic === filterValue) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            if (Object.keys(sessionsData).length === 0 || visibleCount === 0) {
+                 noAvailableSessionsMsg.style.display = 'block';
+            } else {
+                 noAvailableSessionsMsg.style.display = 'none';
+            }
+        }
+        
+        function submitRating(sessionId, ratingValue, expertName) {
+            const rating = parseInt(ratingValue);
+            const statusElement = document.getElementById(`status-${sessionId}`);
+            const ratingInputElement = document.getElementById(`rating-${sessionId}`);
+            const studentCard = document.querySelector(`#available-sessions-list [data-session-id="${sessionId}"]`);
+            const rateBtn = document.querySelector(`#rating-form-${sessionId} .rate-btn`);
+            
+            if (rating < 1 || rating > 10 || isNaN(rating)) {
+                alert("Please enter a rating between 1 and 10.");
+                return;
+            }
+            
+            studentCard.setAttribute('data-rated', 'true');
+            statusElement.textContent = `Thank you! Your rating of ${rating}/10 has been recorded.`;
+            statusElement.style.display = 'block';
+            ratingInputElement.disabled = true;
+            rateBtn.disabled = true;
+            rateBtn.textContent = 'Rated';
+            
+            if (sessionsData[sessionId]) {
+                 sessionsData[sessionId].ratings.push(rating);
+            }
+
+            updateExpertRatingDisplay(); 
+            loadProfileData(); 
+
+            alert(`Rating of ${rating}/10 submitted for session ${sessionId}.`);
+        }
+
+        // --- Expert: Session Management Logic (Create/Edit/Delete) ---
+
+        function renderExpertSessionsList() {
+            const list = document.getElementById('expert-session-list');
+            list.innerHTML = ''; 
+
+            const expertSessions = Object.values(sessionsData).filter(session => session.expertEmail === currentExpertEmail);
+
+            if (expertSessions.length === 0) {
+                 list.innerHTML = '<p class="mt-20">You have not created any sessions yet.</p>';
+                 return;
+            }
+
+            expertSessions.forEach(session => {
+                const dateFormatted = formatSessionDate(session.date);
+                const { average, count } = calculateAverageRating(session.id);
+
+                const newExpertCard = `
+                    <div class="session-management-card" data-session-id="${session.id}" data-expert-name="${session.expert}" data-title="${session.title}" data-date="${session.date}" data-duration="${session.duration}" data-capacity="${session.capacity}" data-description="${session.description}" data-topic="${session.topic}">
+                        <div>
+                            <h3>${session.title}</h3>
+                            <p><strong>Topic:</strong> ${session.topic} | <strong>Date:</strong> ${dateFormatted} | <strong>Duration:</strong> ${session.duration} mins | <strong>Booked Seats:</strong> ${session.bookedSeats}/${session.capacity}</p>
+                            <p class="rating-display" id="expert-rating-${session.id}">Average Rating: ${average}/10 (${count} rating${count === 1 ? '' : 's'})</p>
+                        </div>
+                        <div class="management-actions">
+                            <button class="edit-btn" onclick="startEdit('${session.id}', '${session.title}', '${session.date}', '${session.duration}', '${session.capacity}', '${session.description.replace(/'/g, "\\'")}', '${session.topic}')"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="delete-btn" onclick="deleteExpertSession('${session.id}', '${session.title}')"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                `;
+                list.insertAdjacentHTML('beforeend', newExpertCard);
+            });
+        }
+        
+        function renderExpertCalendarList() {
+             const list = document.getElementById('expert-calendar-list');
+             list.innerHTML = '';
+             
+             const expertSessions = Object.values(sessionsData).filter(session => session.expertEmail === currentExpertEmail);
+
+             if (expertSessions.length === 0) {
+                 document.getElementById('no-expert-sessions').style.display = 'block';
+             } else {
+                 document.getElementById('no-expert-sessions').style.display = 'none';
+                 
+                 expertSessions.forEach(session => {
+                     const dateFormatted = formatSessionDate(session.date);
+                      const card = `
+                        <div class="session-card calendar-card expert-calendar-card" data-session-id="${session.id}">
+                            <h3><i class="fas fa-calendar-alt"></i> ${session.title}</h3>
+                            <p><i class="fas fa-calendar-day"></i> <strong>Date:</strong> ${dateFormatted}</p>
+                            <p><i class="fas fa-clock"></i> <strong>Duration:</strong> ${session.duration} minutes</p>
+                            <p><i class="fas fa-users"></i> <strong>Booked:</strong> ${session.bookedSeats}/${session.capacity}</p>
+                            <p><i class="fas fa-tag"></i> <strong>Topic:</strong> ${session.topic}</p>
+                        </div>
+                     `;
+                     list.insertAdjacentHTML('beforeend', card);
+                 });
+             }
+        }
+
+        document.getElementById('create-session-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('session-title').value;
+            const topic = document.getElementById('session-topic').value;
+            const date = document.getElementById('session-date').value;
+            const capacity = document.getElementById('session-capacity').value;
+            const duration = document.getElementById('session-duration').value; 
+            const description = document.getElementById('session-description').value; 
+            
+            const newSessionId = 'E' + expertSessionCounter++;
+            
+            // 1.0 Store Data
+            sessionsData[newSessionId] = {
+                id: newSessionId, title: title, date: date, expert: currentExpertName, expertEmail: currentExpertEmail, duration: duration, 
+                capacity: capacity, description: description, topic: topic, bookedSeats: 0, ratings: [], bookedBy: []
+            };
+
+            // 1.1 Add to Expert Management List 
+            renderExpertSessionsList(); 
+
+            // 1.2 Sync: Add to Student View (Available Sessions)
+            renderStudentSessionsList(); 
+            
+            alert(`Session: "${title}" created and published successfully!`);
+            this.reset();
+        });
+        
+        function deleteExpertSession(sessionId, title) {
+            if (confirm(`Are you sure you want to delete session "${title}"?`)) {
+                
+                const session = sessionsData[sessionId];
+                if (!session) return;
+                
+                session.bookedBy.forEach(email => {
+                    if (usersData[email] && usersData[email].type === 'student') {
+                        usersData[email].bookedSessions = usersData[email].bookedSessions.filter(id => id !== sessionId);
+                    }
+                });
+
+                delete sessionsData[sessionId];
+                
+                renderExpertSessionsList(); 
+                renderStudentSessionsList(); 
+                updateStudentCalendar(); 
+                updateStudentAlerts(sessionId, title, null, 'remove'); 
+
+                expertAlerts = expertAlerts.filter(alert => alert.sessionId !== sessionId);
+                updateExpertAlertsDisplay();
+
+                alert(`Session ${title} deleted.`);
+            }
+        }
+        
+        function startEdit(id, title, date, duration, capacity, description, topic) {
+            createContainer.classList.add('hidden');
+            editContainer.classList.remove('hidden');
+
+            document.getElementById('edit-session-id').value = id;
+            document.getElementById('edit-session-title-display').textContent = title;
+            document.getElementById('edit-session-title').value = title;
+            document.getElementById('edit-session-date').value = date;
+            document.getElementById('edit-session-duration').value = duration;
+            document.getElementById('edit-session-capacity').value = capacity;
+            document.getElementById('edit-session-description').value = description;
+            document.getElementById('edit-session-topic').value = topic; 
+
+            editContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function cancelEdit() {
+            editContainer.classList.add('hidden');
+            createContainer.classList.remove('hidden');
+        }
+
+        document.getElementById('edit-session-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-session-id').value;
+            const newTitle = document.getElementById('edit-session-title').value;
+            const newTopic = document.getElementById('edit-session-topic').value;
+            const newDateISO = document.getElementById('edit-session-date').value;
+            const newDuration = document.getElementById('edit-session-duration').value;
+            const newCapacity = document.getElementById('edit-session-capacity').value;
+            const newDescription = document.getElementById('edit-session-description').value;
+            
+            if (sessionsData[id]) {
+                sessionsData[id].title = newTitle;
+                sessionsData[id].topic = newTopic;
+                sessionsData[id].date = newDateISO;
+                sessionsData[id].duration = newDuration;
+                sessionsData[id].capacity = newCapacity;
+                sessionsData[id].description = newDescription;
+            }
+            
+            renderExpertSessionsList(); 
+            renderStudentSessionsList(); 
+            updateStudentCalendar(); 
+
+            cancelEdit();
+            alert(`Session "${newTitle}" updated successfully!`);
+        });
+        
+        function updateExpertBookedSeats(sessionId) {
+            const data = sessionsData[sessionId];
+            const expertCard = document.querySelector(`#expert-session-list [data-session-id="${sessionId}"]`);
+            if (expertCard && data) {
+                 const dateFormatted = formatSessionDate(data.date);
+                 expertCard.querySelector('p').innerHTML = `<strong>Topic:</strong> ${data.topic} | <strong>Date:</strong> ${dateFormatted} | <strong>Duration:</strong> ${data.duration} mins | <strong>Booked Seats:</strong> ${data.bookedSeats}/${data.capacity}`;
+            }
+            renderExpertCalendarList(); 
+        }
+
+        function calculateAverageRating(sessionId) {
+            const data = sessionsData[sessionId];
+            if (!data || !data.ratings || data.ratings.length === 0) {
+                return { average: 'N/A', count: 0 };
+            }
+            const sum = data.ratings.reduce((a, b) => a + b, 0);
+            const average = (sum / data.ratings.length).toFixed(1); 
+            return { average, count: data.ratings.length };
+        }
+        
+        function calculateExpertOverallRating() {
+            let totalSum = 0;
+            let totalCount = 0;
+            
+            Object.values(sessionsData).filter(session => session.expertEmail === currentExpertEmail).forEach(session => {
+                session.ratings.forEach(rating => {
+                    totalSum += rating;
+                    totalCount++;
+                });
+            });
+
+            if (totalCount === 0) {
+                return { average: 'N/A', count: 0 };
+            }
+            const average = (totalSum / totalCount).toFixed(1); 
+            return { average, count: totalCount };
+        }
+
+
+        function updateExpertRatingDisplay() {
+             Object.keys(sessionsData).forEach(sessionId => {
+                const { average, count } = calculateAverageRating(sessionId);
+                const expertCard = document.querySelector(`#expert-session-list [data-session-id="${sessionId}"]`);
+                if (expertCard) {
+                     const expertRatingDisplay = expertCard.querySelector('.rating-display');
+                     if (expertRatingDisplay) {
+                         expertRatingDisplay.textContent = `Average Rating: ${average}/10 (${count} rating${count === 1 ? '' : 's'})`;
+                     }
+                } 
+            });
+        }
+        
+        // --- Notifications Logic ---
+
+        function updateStudentAlerts(sessionId, title, date, action) {
+            const existingAlert = alertsContainer.querySelector(`[data-alert-session-id="${sessionId}"]`);
+            const session = sessionsData[sessionId];
+            const dateFormatted = session ? formatSessionDate(session.date) : (date || 'N/A');
+            
+            if (action === 'add' && !existingAlert && session) {
+                const newAlert = `
+                    <div class="alert-item booked-alert" data-alert-session-id="${sessionId}">
+                        <i class="fas fa-bell"></i>
+                        <span>Reminder: You have an upcoming session: <strong>${title}</strong> on ${dateFormatted}.</span>
+                    </div>
+                `;
+                alertsContainer.insertAdjacentHTML('afterbegin', newAlert);
+            } else if (action === 'remove' && existingAlert) {
+                existingAlert.remove();
+            }
+            
+            if (alertsContainer.childElementCount === 0) { 
+                noAlertsMessage.style.display = 'block';
+            } else {
+                 noAlertsMessage.style.display = 'none';
+            }
+            
+            studentNotifBadge.textContent = alertsContainer.childElementCount; 
+        }
+        
+        function updateStudentAlertsDisplay() {
+            alertsContainer.innerHTML = '';
+            let currentAlertCount = 0;
+            
+            if (currentUserData && currentUserData.type === 'student') {
+                currentUserData.bookedSessions.forEach(sessionId => {
+                    const session = sessionsData[sessionId];
+                    if (session) {
+                        const dateFormatted = formatSessionDate(session.date);
+                         const newAlert = `
+                            <div class="alert-item booked-alert" data-alert-session-id="${sessionId}">
+                                <i class="fas fa-bell"></i>
+                                <span>Reminder: You have an upcoming session: <strong>${session.title}</strong> on ${dateFormatted}.</span>
+                            </div>
+                        `;
+                        alertsContainer.insertAdjacentHTML('afterbegin', newAlert);
+                        currentAlertCount++;
+                    }
+                });
+            }
+            
+            if (currentAlertCount === 0) {
+                 noAlertsMessage.style.display = 'block';
+                 alertsContainer.innerHTML = '';
+            } else {
+                 noAlertsMessage.style.display = 'none';
+            }
+            studentNotifBadge.textContent = currentAlertCount;
+        }
+
+
+        function updateExpertAlerts(sessionId, sessionTitle, date, action, studentName, expertName, expertEmail) {
+            if (expertEmail !== currentExpertEmail) {
+                return; 
+            }
+
+            let message = '';
+            let alertType = '';
+            let icon = '';
+            const session = sessionsData[sessionId];
+            const dateFormatted = session ? formatSessionDate(session.date) : (date || 'N/A');
+
+
+            if (action === 'book') {
+                message = `New Booking: ${studentName} booked your session, <strong>${sessionTitle}</strong>, on ${dateFormatted}.`;
+                alertType = 'booking-alert';
+                icon = 'fas fa-calendar-check';
+            } else if (action === 'cancel') {
+                message = `Cancellation: ${studentName} cancelled their booking for your session, <strong>${sessionTitle}</strong>, on ${dateFormatted}.`;
+                alertType = 'cancellation-alert';
+                icon = 'fas fa-times-circle';
+            } else {
+                return;
+            }
+
+            expertAlerts.push({
+                sessionId: sessionId,
+                message: message,
+                type: alertType,
+                icon: icon,
+                timestamp: new Date().getTime()
+            });
+
+            updateExpertAlertsDisplay();
+        }
+
+        function updateExpertAlertsDisplay() {
+            expertAlertsContainer.innerHTML = '';
+            
+            expertAlerts.sort((a, b) => b.timestamp - a.timestamp); 
+            
+            expertAlerts.forEach(alert => {
+                const alertHtml = `
+                    <div class="alert-item ${alert.type}" data-alert-session-id="${alert.sessionId}">
+                        <i class="${alert.icon}"></i>
+                        <span>${alert.message}</span>
+                    </div>
+                `;
+                expertAlertsContainer.insertAdjacentHTML('beforeend', alertHtml);
+            });
+
+            const count = expertAlerts.length;
+            expertNotifBadge.textContent = count;
+
+            if (count === 0) {
+                expertNoAlertsMessage.style.display = 'block';
+            } else {
+                expertNoAlertsMessage.style.display = 'none';
+            }
+        }
+        
+        // --- Signup Logic and UI Toggling ---
+
+        document.getElementById('user-type').addEventListener('change', function() {
+            document.getElementById('student-field').style.display = 'none';
+            document.getElementById('expert-field').style.display = 'none';
+            if (this.value === 'student') {
+                document.getElementById('student-field').style.display = 'block';
+            } else if (this.value === 'expert') {
+                document.getElementById('expert-field').style.display = 'block';
+            }
+        });
+
+        showLoginButton.addEventListener('click', () => {
+            showLoginButton.classList.add('active');
+            showSignupButton.classList.remove('active');
+            loginForm.classList.remove('hidden-form');
+            loginForm.classList.add('active-form');
+            signupForm.classList.remove('active-form');
+            signupForm.classList.add('hidden-form');
+            document.getElementById('auth-title').textContent = 'Log In';
+        });
+
+        showSignupButton.addEventListener('click', () => {
+            showSignupButton.classList.add('active');
+            showLoginButton.classList.remove('active');
+            signupForm.classList.remove('hidden-form');
+            signupForm.classList.add('active-form');
+            loginForm.classList.remove('active-form');
+            loginForm.classList.add('hidden-form');
+            document.getElementById('auth-title').textContent = 'Sign Up';
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userName = document.getElementById('signup-name').value;
+            const userEmail = document.getElementById('signup-email').value; 
+            const userPassword = document.getElementById('signup-password').value; 
+            const userType = document.getElementById('user-type').value; 
+            const userMajor = document.getElementById('signup-major').value; 
+            const userSpecialty = document.getElementById('signup-specialty').value; 
+
+            if (usersData[userEmail]) {
+                alert(`Sign Up Failed: An account with the email "${userEmail}" already exists. Please log in instead.`);
+                return; 
+            }
+
+            usersData[userEmail] = { 
+                name: userName, 
+                type: userType,
+                password: userPassword, 
+                major: userType === 'student' ? userMajor : null,
+                specialty: userType === 'expert' ? userSpecialty : null,
+                bookedSessions: userType === 'student' ? [] : undefined,
+            };
+
+            alert(`Account created successfully for ${userName} (${userEmail})! Please log in.`);
+            
+            document.getElementById('login-email').value = userEmail;
+            document.getElementById('login-user-type').value = userType;
+            
+            showLoginButton.click(); 
+            this.reset();
+        });
+
+
+        updateStudentAlertsDisplay();
+    </script>
+</body>
+</html>
